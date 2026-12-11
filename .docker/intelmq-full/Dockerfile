@@ -14,6 +14,10 @@ LABEL maintainer="IntelMQ Team <intelmq-team@cert.at>" \
       org.opencontainers.image.documentation="https://intelmq.readthedocs.io/en/latest/" \
       org.opencontainers.image.vendor="intelmq-team"
 
+# bullseye is EOL
+RUN sh -c 'printf "deb http://archive.debian.org/debian bullseye main\\ndeb http://archive.debian.org/debian-security bullseye-security main\\n" > /etc/apt/sources.list' \
+    && sh -c 'echo "Acquire::Check-Valid-Until \"false\";" > /etc/apt/apt.conf.d/99archive'
+
 ### libfuzzy-dev is used for pydeep
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
